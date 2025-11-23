@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart House - Bóng Đèn</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        body {
+          font-family: 'Inter', sans-serif;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          background: #cfd8dc;
+          margin: 0;
+        }
+
+        .iphone-frame {
+          position: relative;
+          width: 310px;
+          height: 670px;
+          border-radius: 50px;
+          background: #000;
+          box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+          overflow: hidden;
+        }
+
+        .notch {
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 150px;
+          height: 25px;
+          background: #000;
+          border-bottom-left-radius: 15px;
+          border-bottom-right-radius: 15px;
+          z-index: 10;
+        }
+
+        .screen {
+          position: absolute;
+          top: 25px;
+          left: 0;
+          width: 100%;
+          height: calc(100% - 25px);
+          background: linear-gradient(160deg, #8EC5FC, #E0C3FC);
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          box-sizing: border-box;
+          padding: 20px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+        }
+
+        .control-panel {
+            display: flex;
+            gap: 15px;
+        }
+
+        .button {
+            width: 120px;
+            height: 50px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transition: 0.25s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        .on {
+            background-color: #FFD700;
+        }
+
+        .off {
+            background-color: #424242;
+            color: #fff;
+        }
+
+        .status {
+            font-size: 1.05rem;
+            color: #fff;
+            margin-top: 25px;
+        }
+
+        .tab-bar {
+          position: absolute;
+          bottom: 0;
+          width: 100%;
+          display: flex;
+          justify-content: space-around;
+          background: rgba(255,255,255,0.15);
+          backdrop-filter: blur(12px);
+          padding: 8px 0;
+          border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .tab-bar div {
+          color: #fff;
+          font-size: 1rem;
+          cursor: pointer;
+          transition: 0.2s;
+        }
+
+        .tab-bar .active {
+          color: #FFD700;
+          font-weight: bold;
+          transform: scale(1.1);
+        }
+    </style>
+
+
+</head>
+<body>
+
+<div class="iphone-frame">
+    <div class="notch"></div>
+
+
+    <div class="screen">
+
+        <h1>💡 Bóng Đèn</h1>
+
+        <div class="control-panel">
+            <button class="button on" onclick="light.on()">Bật Đèn</button>
+            <button class="button off" onclick="light.off()">Tắt Đèn</button>
+        </div>
+
+        <div class="status" id="status">Trạng thái: Chưa xác định</div>
+
+        <div class="tab-bar">
+            <div onclick="location.href='index.html'">🏠 Home</div>
+            <div class="active">💡 Light</div>
+            <div onclick="alert('Chưa có trang Settings')">⚙️ Settings</div>
+        </div>
+
+    </div>
+
+
+</div>
+
+<script>
+    class Light {
+        constructor() {
+            this.isOn = false;
+        }
+
+        updateStatus() {
+            document.getElementById('status').innerText =
+                "Trạng thái: " + (this.isOn ? "Bật" : "Tắt");
+        }
+
+        on() {
+            this.isOn = true;
+            this.updateStatus();
+            alert("Đèn đã bật 💡");
+        }
+
+        off() {
+            this.isOn = false;
+            this.updateStatus();
+            alert("Đèn đã tắt ⚫");
+        }
+    }
+
+    const light = new Light();
+    light.updateStatus();
+</script>
+
+</body>
+</html>

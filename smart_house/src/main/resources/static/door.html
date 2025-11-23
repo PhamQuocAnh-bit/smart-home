@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>🚪 Quản lý Cửa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #cfd8dc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* iPhone Frame */
+        .iphone-frame {
+            position: relative;
+            width: 310px;
+            height: 670px;
+            border-radius: 50px;
+            background: #000;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        /* Notch */
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background: #000;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            z-index: 10;
+        }
+
+        /* Screen */
+        .screen {
+            position: absolute;
+            top: 25px;
+            width: 100%;
+            height: calc(100% - 25px);
+            background: linear-gradient(160deg, #8EC5FC, #E0C3FC);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 10px;
+            font-size: 1.4rem;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .status-box {
+            margin-top: 18px;
+            width: 85%;
+            padding: 16px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-area {
+            margin-top: 22px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        button {
+            padding: 14px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.7);
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* Bottom Navigation */
+        .tab-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px 0;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            justify-content: space-around;
+            backdrop-filter: blur(10px);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .tab-item.active {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="iphone-frame">
+
+    <div class="notch"></div>
+
+    <div class="screen">
+
+        <h1>🚪 Quản lý Cửa</h1>
+
+        <!-- Trạng thái -->
+        <div id="doorStatus" class="status-box">
+            Đang tải trạng thái...
+        </div>
+
+        <!-- Nút điều khiển -->
+        <div class="btn-area">
+            <button onclick="openDoor()">🔓 Mở cửa</button>
+            <button onclick="lockDoor()">🔐 Khóa cửa</button>
+            <button onclick="location.href='ThemThe.html'">➕ Thêm thẻ</button>
+            <button onclick="location.href='deleteCard.html'">❌ Xóa thẻ</button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="tab-bar">
+            <div class="tab-item" onclick="location.href='index.html'">🏠 Home</div>
+            <div class="tab-item active">🔐 Security</div>
+            <div class="tab-item">⚙ Settings</div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const API = "http://localhost:8080/api/door";
+
+    /** Load trạng thái cửa */
+    function loadStatus() {
+        fetch(`${API}/status`)
+            .then(res => res.json())
+            .then(data => {
+                const mode = data.mode; // Lock hoặc Unlock
+                let text = "";
+
+                if (mode === "Unlock")
+                    text = "🚪 Cửa đang MỞ";
+                else if (mode === "Lock")
+                    text = "🔐 Cửa đang KHÓA";
+                else
+                    text = "⏳ Không xác định";
+
+                document.getElementById("doorStatus").innerText = text;
+            })
+            .catch(() => {
+                document.getElementById("doorStatus").innerText = "❌ Mất kết nối server";
+            });
+    }
+
+    function openDoor() {
+        fetch(`${API}/open`, { method: "POST" })
+            .then(() => loadStatus());
+    }
+
+    function lockDoor() {
+        fetch(`${API}/lock`, { method: "POST" })
+            .then(() => loadStatus());
+    }
+
+    setInterval(loadStatus, 1000);
+    loadStatus();
+</script>
+
+
+</body>
+</html>
